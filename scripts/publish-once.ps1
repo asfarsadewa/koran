@@ -15,6 +15,12 @@ $wranglerPath = Join-Path $repoRoot "node_modules/wrangler/bin/wrangler.js"
 $evePath = Join-Path $repoRoot "node_modules/eve/bin/eve.js"
 $claudeCompatibilityDirectory = Join-Path $repoRoot ".claude"
 
+# Check the legacy CLI before making any change to the Worker's shared signing secret.
+$eveHelp = & $NodePath $evePath --help
+if ($LASTEXITCODE -ne 0 -or -not ($eveHelp -match '^\s+invoke\b')) {
+  throw "This Eve CLI has no local invoke command. Use npm run agent:curate with a running agent. PUBLISH_SECRET is unchanged."
+}
+
 if (-not $env:OPENAI_API_KEY) {
   throw "OPENAI_API_KEY is not available in the environment."
 }

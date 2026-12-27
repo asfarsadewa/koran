@@ -77,10 +77,10 @@ describe("editionInputSchema", () => {
     expect(editionInputSchema.safeParse(edition).success).toBe(false);
   });
 
-  it("requires the declared curation model at the publication boundary", () => {
+  it("requires GPT-6.2 Sol for new publications", () => {
     expect(editionPublishSchema.safeParse(validEditionPublish()).success).toBe(true);
     expect(
-      editionPublishSchema.safeParse({ ...validEditionPublish(), curatorModel: "gpt-4o" }).success,
+      editionPublishSchema.safeParse({ ...validEditionPublish(), curatorModel: "gpt-6.1-sol" }).success,
     ).toBe(false);
   });
 });

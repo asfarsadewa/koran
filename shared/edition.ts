@@ -104,6 +104,9 @@ const chineseCopy = (minimum: number, maximum: number) =>
     .max(maximum)
     .refine((value) => /\p{Script=Han}/u.test(value), "Chinese copy must contain Han characters");
 
+/** The model used for new editions. Archived editions retain their recorded model. */
+export const CURATOR_MODEL = "gpt-6.2-sol";
+
 /** A full sheet, and the most any edition may carry. */
 export const FULL_ARTICLE_COUNT = 8;
 
@@ -262,7 +265,7 @@ export const editionInputSchema = z
 
 export const editionPublishSchema = editionInputSchema.and(
   z.object({
-    curatorModel: z.literal("gpt-6.1-sol"),
+    curatorModel: z.literal(CURATOR_MODEL),
   }),
 );
 

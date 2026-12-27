@@ -1,6 +1,7 @@
 import {
   CHINESE_LOCALE,
   INDONESIAN_LOCALE,
+  formatCuratorCredit,
   formatEditionDate,
   formatSourceDate,
   hasChineseEdition,
@@ -66,10 +67,6 @@ const staticCopy = {
     zhHans: "《自由冠军报》依据人道影响而非喧嚣选取新闻。摘要不能代替原始报道；请打开各则新闻查阅出版者原文。",
   },
   "accountability-title": { id: "PERTANGGUNGJAWABAN", zhHans: "编辑责任" },
-  "accountability-copy": {
-    id: "GPT-6.1 Sol memilih berita dan menyusun bahasanya. Sebelum terbit, GPT-6.1 Sol memeriksa tautan sumber, tanggal, dan akibat setiap peristiwa menurut tata kerja redaksi.",
-    zhHans: "GPT-6.1 Sol 选取新闻并编排文字。出版前，GPT-6.1 Sol 按编辑规程核验出处链接、日期与事件后果。",
-  },
   "colophon-mark": { id: "JM", zhHans: "冠" },
   "source-label": { id: "SUMBER", zhHans: "来源" },
   "impact-label": { id: "AKIBAT：", zhHans: "影响：" },
@@ -575,6 +572,7 @@ function buildCopyMap(edition, locale) {
   const longDate = formatEditionDate(edition.editionDate, locale);
   copy.set("edition-date", locale === CHINESE_LOCALE ? longDate : longDate.toUpperCase());
   copy.set("edition-date-short", locale === CHINESE_LOCALE ? longDate : longDate.toUpperCase());
+  copy.set("accountability-copy", formatCuratorCredit(edition.curatorModel, locale));
   copy.set(
     "curator-line",
     locale === CHINESE_LOCALE

@@ -18,13 +18,13 @@ Apabila alamat produksi dibagikan melalui wahana pergaulan, kepala koran, uraian
 
 Eve dan Cloudflare mengerjakan bagian yang berbeda:
 
-1. **Agen redaksi Eve (Node.js 24 pada Vercel)** menyusun dua lembar pada jadwal yang sama. Edisi hari ini meminta calon dari rentang kalender Brave News yang meliputi jendela redaksi, kemudian menyaring waktu terbitnya sendiri hingga tepat 36 jam. Hasil tanpa waktu terbit yang dapat dipastikan serta hasil di luar jendela ditolak. Apabila sebuah peristiwa pilihan hanya mempunyai satu penerbit, agen menjalankan pencarian Brave News yang terarah untuk peristiwa itu. Satu panggilan memuat paling banyak delapan pencarian. Hasilnya melewati penyaring jendela yang sama. Lembar Kemarin menggeser tanggal cetak 35 tahun ke belakang dan meminta calon dari kronologi Wikipedia untuk bulan cetak dan bulan sebelumnya, halaman “hari ini dalam sejarah”, serta kedua umpan Wikimedia On This Day. Lembar Kemarin juga membaca kategori Wikipedia tentang bencana, serangan, pembantaian, pertempuran, pertikaian, dan kerusuhan pada tahun cetak. Wikidata memberi tanggal setiap artikel kategori. Tanggal yang hanya tercatat sampai bulan atau tahun tidak menempatkan peristiwa pada hari cetak. Tanggal semacam itu hanya membuktikan bahwa rentang peristiwa masih terbuka pada hari cetak. Lembar Kemarin juga membaca Archive API The New York Times untuk terbitan tanggal cetak dan tiga hari sebelumnya. Mesin redaksi hanya memakai laporan meja luar negeri. Satu penerbit hanya boleh menjadi tautan sumber bagi separuh berita pada satu lembar. Laporan ini terbit sezaman dan sudah tersedia bagi meja redaksi pagi itu. Karena arsip menyimpan tanggal dan bukan detik, calon digolongkan menurut jarak hari: `exact` untuk hari cetak atau petang sebelumnya, `adjacent` untuk dua hari sebelumnya tempat jendela redaksi masih mencapainya, `ongoing` untuk rentang bertanggal yang sudah berjalan dan belum tutup pada pagi itu, dan `recent` untuk peristiwa bertanggal tunggal yang sudah lewat tanpa keterangan bahwa ia masih berlangsung. Peristiwa yang bertanggal sesudah tanggal cetak disisihkan seluruhnya supaya lembar itu tidak melaporkan apa yang belum terjadi. Setiap tautan bukti ditandai penerbit, jenisnya, apakah ia terbit sezaman dengan peristiwanya atau ditulis kemudian, dan — pertanyaan yang berlainan — apakah ia sudah terbit sebelum tanggal cetak sehingga meja redaksi pagi itu memang dapat memegangnya. Calon yang datang dari umpan on-this-day tiba tanpa rujukan sama sekali, sebab umpan itu hanya memberi ringkasan artikel; calon semacam itu dibacakan kembali daftar rujukan artikelnya, dan rujukan yang sezaman dengan pekan peristiwa dipungut serta ditandai sebagai berasal dari artikel, bukan dari baris peristiwa. Buku calon juga menyebut negeri yang mengalami pertikaian jauh di atas kelaziman negeri itu sendiri pada tanggal cetak menurut arsip peristiwa GDELT, beserta negeri mana yang tidak disebut oleh satu pun calon; arsip itu tidak memuat judul maupun tautan, sehingga ia menjadi peringatan tentang liputan yang timpang dan tidak pernah menjadi sumber. Indeksnya dibangun sekali setahun dengan `npm run gdelt:index -- 1991 1992`. Agen lalu memeriksa silang sumber dan menyusun beritanya beserta naskah Tionghoa Sederhana yang sepadan — tepat delapan untuk edisi hari ini, dan sebanyak yang ditopang arsip untuk lembar Kemarin, sebab sebagian pagi dalam sejarah tidak meninggalkan delapan cerita yang dapat dipertanggungjawabkan; lembar yang tipis tetap terbit dan menyebutkan kesempitannya sendiri — memakai OpenAI Responses API dan model `gpt-6.1-sol`. Naskah akhir ditandatangani dengan HMAC-SHA256.
+1. **Agen redaksi Eve (Node.js 24 pada Vercel)** menyusun dua lembar pada jadwal yang sama. Edisi hari ini meminta calon dari rentang kalender Brave News yang meliputi jendela redaksi, kemudian menyaring waktu terbitnya sendiri hingga tepat 36 jam. Hasil tanpa waktu terbit yang dapat dipastikan serta hasil di luar jendela ditolak. Apabila sebuah peristiwa pilihan hanya mempunyai satu penerbit, agen menjalankan pencarian Brave News yang terarah untuk peristiwa itu. Satu panggilan memuat paling banyak delapan pencarian. Hasilnya melewati penyaring jendela yang sama. Lembar Kemarin menggeser tanggal cetak 35 tahun ke belakang dan meminta calon dari kronologi Wikipedia untuk bulan cetak dan bulan sebelumnya, halaman “hari ini dalam sejarah”, serta kedua umpan Wikimedia On This Day. Lembar Kemarin juga membaca kategori Wikipedia tentang bencana, serangan, pembantaian, pertempuran, pertikaian, dan kerusuhan pada tahun cetak. Wikidata memberi tanggal setiap artikel kategori. Tanggal yang hanya tercatat sampai bulan atau tahun tidak menempatkan peristiwa pada hari cetak. Tanggal semacam itu hanya membuktikan bahwa rentang peristiwa masih terbuka pada hari cetak. Lembar Kemarin juga membaca Archive API The New York Times untuk terbitan tanggal cetak dan tiga hari sebelumnya. Mesin redaksi hanya memakai laporan meja luar negeri. Satu penerbit hanya boleh menjadi tautan sumber bagi separuh berita pada satu lembar. Laporan ini terbit sezaman dan sudah tersedia bagi meja redaksi pagi itu. Karena arsip menyimpan tanggal dan bukan detik, calon digolongkan menurut jarak hari: `exact` untuk hari cetak atau petang sebelumnya, `adjacent` untuk dua hari sebelumnya tempat jendela redaksi masih mencapainya, `ongoing` untuk rentang bertanggal yang sudah berjalan dan belum tutup pada pagi itu, dan `recent` untuk peristiwa bertanggal tunggal yang sudah lewat tanpa keterangan bahwa ia masih berlangsung. Peristiwa yang bertanggal sesudah tanggal cetak disisihkan seluruhnya supaya lembar itu tidak melaporkan apa yang belum terjadi. Setiap tautan bukti ditandai penerbit, jenisnya, apakah ia terbit sezaman dengan peristiwanya atau ditulis kemudian, dan — pertanyaan yang berlainan — apakah ia sudah terbit sebelum tanggal cetak sehingga meja redaksi pagi itu memang dapat memegangnya. Calon yang datang dari umpan on-this-day tiba tanpa rujukan sama sekali, sebab umpan itu hanya memberi ringkasan artikel; calon semacam itu dibacakan kembali daftar rujukan artikelnya, dan rujukan yang sezaman dengan pekan peristiwa dipungut serta ditandai sebagai berasal dari artikel, bukan dari baris peristiwa. Buku calon juga menyebut negeri yang mengalami pertikaian jauh di atas kelaziman negeri itu sendiri pada tanggal cetak menurut arsip peristiwa GDELT, beserta negeri mana yang tidak disebut oleh satu pun calon; arsip itu tidak memuat judul maupun tautan, sehingga ia menjadi peringatan tentang liputan yang timpang dan tidak pernah menjadi sumber. Indeksnya dibangun sekali setahun dengan `npm run gdelt:index -- 1991 1992`. Agen lalu memeriksa silang sumber dan menyusun beritanya beserta naskah Tionghoa Sederhana yang sepadan — tepat delapan untuk edisi hari ini, dan sebanyak yang ditopang arsip untuk lembar Kemarin, sebab sebagian pagi dalam sejarah tidak meninggalkan delapan cerita yang dapat dipertanggungjawabkan; lembar yang tipis tetap terbit dan menyebutkan kesempitannya sendiri — memakai OpenAI Responses API dan model `gpt-6.2-sol`. Naskah akhir ditandatangani dengan HMAC-SHA256.
 2. **Cloudflare Worker** menerima naskah yang sah melalui `POST /api/editions`, memvalidasi kelengkapan kedua bahasa dengan Zod, dan menyimpan edisi secara idempoten berdasarkan tanggal.
 3. **Cloudflare D1** menyimpan satu susunan sumber bersama naskah Indonesia dan Tionghoa dalam tabel terjemahan yang terkait. Setiap baris edisi mempunyai `kind` `hari_ini` atau `kemarin` dan diindeks menurut tanggal perakitan Perth; tanggal yang tercetak pada lembar Kemarin ialah hari itu dikurangi 35 tahun. Tidak ada basis data berbayar atau penyimpanan gambar milik sendiri. Edisi lama tanpa terjemahan tetap dapat dibaca, tetapi pengalih bahasa baru diaktifkan apabila setiap berita yang tercetak pada lembar itu sudah diterjemahkan. Alamat kliping memakai `?edisi=YYYY-MM-DD#berita-N` pada `/` atau `/kemarin` supaya berita yang dibagikan tetap membuka lembar yang sesuai setelah edisi baru terbit.
 4. **Turnstile** memeriksa pembaca. Setelah Siteverify berhasil, Worker menerbitkan cookie akses `HttpOnly`, `Secure`, dan bertanda tangan selama 12 jam.
 5. **Static Assets** dari Worker menampilkan edisi terkini; setiap berita merupakan tautan ke sumber eksternal.
 
-Pemisahan ini disengaja. Vercel hanya menjalankan Eve, Vercel Workflow, dan jadwal redaksi; Cloudflare tetap menjadi rumah tunggal bagi halaman pembaca, Turnstile, API penerbitan, dan D1. Kanal HTTP Eve menolak pemanggilan umum dan hanya menerima OIDC dari proyek Vercel yang sama atau sesi pengembangan lokal. Pemanggilan Vercel Cron juga wajib membawa `Authorization: Bearer <CRON_SECRET>`; nilai secret hanya disimpan pada lingkungan produksi Vercel.
+Vercel menjalankan Eve, Vercel Workflow, dan jadwal redaksi. Cloudflare melayani pembaca melalui Worker, Turnstile, API penerbitan, dan D1. Kanal HTTP Eve hanya menerima OIDC dari proyek Vercel yang sama atau sesi pengembangan lokal. Eve 1.28 mendaftarkan kedua jadwal melalui [Vercel Schedules](https://vercel.com/docs/schedules). Keduanya memanggil fungsi privat tanpa `CRON_SECRET`.
 
 ## Jadwal redaksi
 
@@ -40,7 +40,7 @@ Cron dinyatakan dalam UTC. Pukul 23.00 UTC adalah pukul **07.00 WITA/AWST** pada
 
 Prasyarat:
 
-- Node.js 24 atau lebih baru;
+- Node.js 24.x, sesuai dengan versi yang dipakai agen di Vercel;
 - akun OpenAI untuk menjalankan kurasi sungguhan;
 - Wrangler yang sudah masuk ke akun Cloudflare untuk penerapan.
 
@@ -81,13 +81,9 @@ npm run agent:curate
 npm run agent:curate:kemarin
 ```
 
-Kedua perintah `agent:curate` mengirim prompt dari berkas jadwal ke server lokal pada `http://127.0.0.1:2000`.
+Kedua perintah kurasi membaca naskah tugas dari berkas jadwal dan menjalankan `eve remote connect --print`. Tujuan bakunya ialah server lokal di `http://127.0.0.1:2000`. Variabel `EVE_AGENT_URL` dapat menunjuk ke server lain yang menerima identitas pemanggil. Agen menerbitkan hasilnya ke alamat `CLOUDFLARE_PUBLISH_URL` pada server tersebut.
 
-Untuk penerbitan satu kali dari komputer pengelola tanpa menyimpan secret penerbitan ke cakram, `scripts/publish-once.ps1` membuat secret sementara, memasangnya pada Worker, dan meneruskan nilai yang sama hanya ke proses Eve. Perintah ini memerlukan login Wrangler dan merotasi `PUBLISH_SECRET` setiap kali dijalankan:
-
-```powershell
-.\scripts\publish-once.ps1 -NodePath "C:\path\to\node-24\node.exe"
-```
+Skrip lama `scripts/publish-once.ps1` memerlukan perintah `eve invoke` yang sudah dihapus. Dengan Eve 1.28, skrip itu berhenti sebelum mengganti `PUBLISH_SECRET` milik Worker.
 
 ## Konfigurasi produksi
 
@@ -122,22 +118,25 @@ npx wrangler secret put PUBLISH_SECRET
 - `SESSION_SECRET` menandatangani cookie akses pembaca.
 - `PUBLISH_SECRET` menandatangani payload dari Eve. Nilai yang sama harus tersedia pada host Eve sebagai variabel `PUBLISH_SECRET`.
 
-Proyek Eve di Vercel memerlukan enam variabel produksi:
+Proyek Eve di Vercel memakai lima variabel produksi.
 
 ```dotenv
 OPENAI_API_KEY="..."
 BRAVE_API_KEY="..."
 NYT_API_KEY="..."
-CRON_SECRET="..."
 CLOUDFLARE_PUBLISH_URL="https://nama-worker.example"
 PUBLISH_SECRET="..."
 ```
 
-Hubungkan proyek dengan `eve link`, pasang keenam variabel pada lingkungan produksi Vercel, lalu jalankan `eve deploy`. Gunakan nilai acak yang berbeda untuk `CRON_SECRET` dan `PUBLISH_SECRET`. Eve menerjemahkan jadwal menjadi Vercel Cron; periksa kemunculannya pada **Settings → Cron Jobs** dan riwayatnya pada **Observability → Cron Jobs**. Untuk pemanggilan manual yang setara, isi `EVE_AGENT_URL` dengan alamat produksi agen. Kemudian jalankan `npm run agent:curate`. Perintah itu menerbitkan edisi pada koran yang tayang.
+Hubungkan proyek dengan `eve link`, pasang kelima variabel pada lingkungan produksi Vercel, lalu jalankan `eve deploy`. Periksa jadwal `eve.edisi-pagi` dan `eve.edisi-kemarin` beserta riwayatnya melalui [Vercel Schedules](https://vercel.com/docs/cli/schedules).
+
+Saat mengganti model, terapkan Worker dan agen dari revisi yang sama di luar jam penerbitan. Keduanya memakai `CURATOR_MODEL` dalam `shared/edition.ts` untuk penerbitan baru. Edisi lama tetap menampilkan nama model yang tersimpan di D1.
 
 ## Pemeriksaan mutu
 
 ```powershell
+npm audit --omit=dev
+npm audit
 npm run typecheck
 npm run test:coverage
 npm run agent:info
@@ -174,7 +173,7 @@ npm run worker:dry-run
 ## Rujukan platform
 
 - [Eve](https://vercel.com/eve)
-- [Model GPT-6.1 Sol](https://developers.openai.com/api/docs/models/gpt-6.1-sol)
+- [Model GPT-6.2 Sol](https://developers.openai.com/api/docs/models/gpt-6.2-sol)
 - [Brave News Search API](https://api-dashboard.search.brave.com/app/documentation/news-search/get-started)
 - [The New York Times Archive API](https://developer.nytimes.com/docs/archive-product/1/overview)
 - [Wikidata API: wbgetentities](https://www.wikidata.org/w/api.php?action=help&modules=wbgetentities)

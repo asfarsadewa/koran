@@ -5,7 +5,7 @@
   "description": "An Eve-curated Indonesian and Chinese world-news broadsheet published on Cloudflare Workers.",
   "type": "module",
   "engines": {
-    "node": ">=24"
+    "node": "24.x"
   },
   "scripts": {
     "dev": "wrangler dev",
@@ -34,20 +34,20 @@
   ],
   "license": "UNLICENSED",
   "dependencies": {
-    "@ai-sdk/openai": "^4.0.36",
-    "ai": "^7.0.58",
-    "eve": "^0.70.2",
-    "zod": "^4.4.3"
+    "@ai-sdk/openai": "^4.0.145",
+    "ai": "^7.1.21",
+    "eve": "^1.28.0",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@fontsource-variable/newsreader": "^5.3.0",
     "@fontsource-variable/roboto-condensed": "^5.3.0",
     "@fontsource/archivo-black": "^5.3.0",
     "@types/node": "^26.2.0",
-    "@vitest/coverage-v8": "^4.1.10",
-    "just-bash": "^3.2.0",
+    "@vitest/coverage-v8": "^4.1.12",
+    "just-bash": "^3.6.5",
     "typescript": "^7.0.2",
-    "vitest": "^4.1.11",
-    "wrangler": "^4.147.0"
+    "vitest": "^4.1.12",
+    "wrangler": "^4.177.0"
   }
 }

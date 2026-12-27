@@ -6,6 +6,7 @@ import { describe, expect, it } from "vitest";
 import {
   CHINESE_LOCALE,
   INDONESIAN_LOCALE,
+  formatCuratorCredit,
   formatEditionDate,
   formatSourceDate,
   hasChineseEdition,
@@ -16,6 +17,13 @@ import { shortKemarinPublish, validEditionPublish } from "./fixtures";
 const root = resolve(import.meta.dirname, "..");
 
 describe("newspaper language transformation", () => {
+  it("credits the model stored on each edition in both languages", () => {
+    expect(formatCuratorCredit("gpt-6.2-sol", INDONESIAN_LOCALE)).toContain("GPT-6.2 Sol memilih");
+    expect(formatCuratorCredit("gpt-6.2-sol", CHINESE_LOCALE)).toContain("GPT-6.2 Sol 选取");
+    expect(formatCuratorCredit("gpt-6.1-sol", CHINESE_LOCALE)).toContain("GPT-6.1 Sol 选取");
+    expect(formatCuratorCredit("gpt-5.6-sol", INDONESIAN_LOCALE)).toContain("GPT-5.6 Sol memilih");
+  });
+
   it("creates a mixed-script intermediate state with exact endpoints", () => {
     const source = "JUARA MERDEKA";
     const target = "自由冠军报";

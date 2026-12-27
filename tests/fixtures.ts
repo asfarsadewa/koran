@@ -1,4 +1,4 @@
-import type { EditionPublishInput } from "../shared/edition";
+import { CURATOR_MODEL, type EditionPublishInput } from "../shared/edition";
 
 export function validEditionPublish(): EditionPublishInput {
   const chineseArticles = Array.from({ length: 8 }, (_, index) => ({
@@ -15,7 +15,7 @@ export function validEditionPublish(): EditionPublishInput {
     issueNumber: 1,
     mastheadDek:
       "Sejumlah krisis dunia menekan kehidupan warga sipil dan menghambat penyaluran pertolongan yang mendesak.",
-    curatorModel: "gpt-6.1-sol",
+    curatorModel: CURATOR_MODEL,
     articles: Array.from({ length: 8 }, (_, index) => ({
       rank: index + 1,
       section: index % 2 === 0 ? ("humanitarian" as const) : ("disaster" as const),

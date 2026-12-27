@@ -5,8 +5,7 @@
  *   node scripts/curate.mjs hari_ini
  *   node scripts/curate.mjs kemarin
  *
- * eve no longer runs a local agent from `eve invoke`; it invokes a running agent
- * over HTTP with `eve remote invoke`. The target defaults to the local
+ * Send one prompt with `eve remote connect --print`. The target defaults to the local
  * `eve dev --no-ui` server on port 2000. Set EVE_AGENT_URL to aim it elsewhere,
  * such as the production deployment, which then publishes to the live paper.
  */
@@ -35,7 +34,10 @@ console.error(`Invoking ${kind} on ${url}`);
 
 const result = spawnSync(
   process.execPath,
-  [join(ROOT, "node_modules", "eve", "bin", "eve.js"), "remote", "invoke", "--url", url, prompt],
+  [
+    join(ROOT, "node_modules", "eve", "bin", "eve.js"),
+    "remote", "connect", "--url", url, "--print", prompt,
+  ],
   { cwd: ROOT, stdio: "inherit" },
 );
 if (result.error) throw result.error;

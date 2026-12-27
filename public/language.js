@@ -1,6 +1,13 @@
 export const INDONESIAN_LOCALE = "id";
 export const CHINESE_LOCALE = "zh-Hans";
 
+export function formatCuratorCredit(modelId, locale) {
+  const model = modelId.replace(/^gpt-(\d+(?:\.\d+)?)-sol$/u, "GPT-$1 Sol");
+  return locale === CHINESE_LOCALE
+    ? `${model} 选取新闻并编排文字。出版前，${model} 按编辑规程核验出处链接、日期与事件后果。`
+    : `${model} memilih berita dan menyusun bahasanya. Sebelum terbit, ${model} memeriksa tautan sumber, tanggal, dan akibat setiap peristiwa menurut tata kerja redaksi.`;
+}
+
 /**
  * A Kemarin sheet prints as many stories as its historical morning supports, so
  * completeness is measured against this edition's own article count rather than a

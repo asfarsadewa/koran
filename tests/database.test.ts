@@ -63,7 +63,7 @@ describe("readLatestEdition", () => {
     expect(fake.calls).toHaveLength(1);
   });
 
-  it("maps D1 rows into the public camel-case edition shape", async () => {
+  it("maps D1 rows into the public edition shape and preserves the original curator", async () => {
     const fake = fakeDatabase({
       edition: {
         id: "2026-08-09",
@@ -298,7 +298,7 @@ describe("publishEdition", () => {
       1,
       edition.mastheadDek,
       "2026-08-09T02:03:04.000Z",
-      "gpt-6.1-sol",
+      "gpt-6.2-sol",
     ]);
     expect(fake.calls[1]).toMatchObject({
       sql: "DELETE FROM articles WHERE edition_id = ?",

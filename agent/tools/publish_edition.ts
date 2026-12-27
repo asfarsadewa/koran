@@ -3,7 +3,7 @@ import { createHmac } from "node:crypto";
 import { defineTool } from "eve/tools";
 import { z } from "zod";
 
-import { editionInputSchema } from "../../shared/edition";
+import { CURATOR_MODEL, editionInputSchema } from "../../shared/edition";
 
 const outputSchema = z.object({
   ok: z.literal(true),
@@ -25,7 +25,7 @@ export default defineTool({
       throw new Error("CLOUDFLARE_PUBLISH_URL and PUBLISH_SECRET must be configured");
     }
 
-    const body = JSON.stringify({ ...edition, curatorModel: "gpt-6.1-sol" });
+    const body = JSON.stringify({ ...edition, curatorModel: CURATOR_MODEL });
     const timestamp = Date.now().toString();
     const signature = createHmac("sha256", secret)
       .update(timestamp)

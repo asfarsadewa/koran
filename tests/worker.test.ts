@@ -2,6 +2,8 @@ import { createHmac } from "node:crypto";
 
 import { afterEach, describe, expect, it, vi } from "vitest";
 
+import publishEditionTool from "../agent/tools/publish_edition";
+import { CURATOR_MODEL, editionInputSchema } from "../shared/edition";
 import worker from "../src/index";
 import { createAccessCookie } from "../src/security";
 import { KEMARIN_PATH, SOCIAL_IMAGE_PATH } from "../src/social";
@@ -90,7 +92,7 @@ function editionDatabase(): D1Database {
             issue_number: 1,
             masthead_dek: "Ikhtisar dunia pada hari ini.",
             published_at: "2026-08-09T01:00:00.000Z",
-            curator_model: "gpt-6.1-sol",
+            curator_model: CURATOR_MODEL,
             is_demo: 0,
           } as T;
         },
@@ -129,6 +131,7 @@ function requestWithCookie(url: string, setCookie: string): Request {
 
 afterEach(() => {
   vi.useRealTimers();
+  vi.unstubAllEnvs();
   vi.unstubAllGlobals();
   vi.restoreAllMocks();
 });
@@ -398,6 +401,27 @@ describe("Worker Turnstile verification", () => {
 });
 
 describe("Worker publication boundary", () => {
+  it.each([validEditionPublish(), validKemarinPublish()])(
+    "accepts the Eve tool's signed $kind payload and stores the configured model",
+    async (edition) => {
+      const fake = publishDatabase();
+      const { env } = createEnv({ database: fake.database });
+      vi.stubEnv("CLOUDFLARE_PUBLISH_URL", "https://worker.test");
+      vi.stubEnv("PUBLISH_SECRET", env.PUBLISH_SECRET);
+      vi.stubGlobal("fetch", (url: string, init: RequestInit) =>
+        worker.fetch(new Request(url, init), env),
+      );
+
+      const context = { abortSignal: new AbortController().signal } as Parameters<
+        typeof publishEditionTool.execute
+      >[1];
+      const receipt = await publishEditionTool.execute(editionInputSchema.parse(edition), context);
+
+      expect(receipt).toMatchObject({ ok: true, articleCount: edition.articles.length });
+      expect(fake.calls[0]?.args.at(-1)).toBe("gpt-6.2-sol");
+    },
+  );
+
   it("accepts a signed bilingual edition and commits both language versions atomically", async () => {
     vi.useFakeTimers();
     vi.setSystemTime(new Date("2026-08-09T02:03:04.000Z"));
